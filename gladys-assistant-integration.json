@@ -3,79 +3,369 @@
   "type": "device",
   "name": "Medtronic CareLink",
   "description": {
-    "en": "Pompes à insuline et capteurs Medtronic",
-    "fr": "Intégration Medtronic CareLink pour Gladys Assistant.",
-    "de": "Medtronic CareLink-Integration für Gladys Assistant.",
-    "es": "Integración de Medtronic CareLink para Gladys Assistant."
+    "en": "Insulin pump and sensor data from Medtronic CareLink",
+    "fr": "Pompe à insuline et capteur Medtronic CareLink dans Gladys",
+    "de": "Daten von Medtronic-CareLink-Pumpe und -Sensor in Gladys",
+    "es": "Datos de bomba y sensor Medtronic CareLink en Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-medtronic-carelink:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-medtronic-carelink/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Read-only: glucose, insulin and supplies come from your CareLink account. Log in to CareLink, capture the OAuth tokens (see the documentation) and paste them below.",
+        "fr": "Lecture seule : glycémie, insuline et consommables viennent de votre compte CareLink. Connectez-vous à CareLink, récupérez les jetons OAuth (voir la documentation) et collez-les ci-dessous.",
+        "de": "Nur Lesen: Glukose, Insulin und Verbrauchsmaterial stammen aus Ihrem CareLink-Konto. Melden Sie sich bei CareLink an, erfassen Sie die OAuth-Token (siehe Dokumentation) und fügen Sie sie unten ein.",
+        "es": "Solo lectura: glucosa, insulina y suministros provienen de su cuenta CareLink. Inicie sesión en CareLink, capture los tokens OAuth (vea la documentación) y péguelos abajo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://carelink.minimed.eu",
+          "label": {
+            "en": "CareLink (Europe and world)",
+            "fr": "CareLink (Europe et monde)",
+            "de": "CareLink (Europa und Welt)",
+            "es": "CareLink (Europa y mundo)"
+          }
+        },
+        {
+          "url": "https://carelink.minimed.com",
+          "label": {
+            "en": "CareLink (United States)",
+            "fr": "CareLink (États-Unis)",
+            "de": "CareLink (USA)",
+            "es": "CareLink (Estados Unidos)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "CareLink username",
+        "fr": "Identifiant CareLink",
+        "de": "CareLink-Benutzername",
+        "es": "Usuario de CareLink"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "The login of the CareLink account (patient or care partner).",
+        "fr": "L'identifiant du compte CareLink (patient ou aidant).",
+        "de": "Der Benutzername des CareLink-Kontos (Patient oder Betreuer).",
+        "es": "El usuario de la cuenta CareLink (paciente o cuidador)."
+      },
+      "placeholder": {
+        "en": "e.g. jane.doe",
+        "fr": "ex. jean.dupont",
+        "de": "z. B. max.muster",
+        "es": "p. ej. juan.perez"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "region",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Region",
+        "fr": "Région",
+        "de": "Region",
+        "es": "Región"
+      },
       "required": false,
-      "default": "celsius",
+      "default": "eu",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "eu",
+          "label": {
+            "en": "Europe and rest of world",
+            "fr": "Europe et reste du monde",
+            "de": "Europa und Rest der Welt",
+            "es": "Europa y resto del mundo"
+          }
+        },
+        {
+          "value": "us",
+          "label": {
+            "en": "United States",
+            "fr": "États-Unis",
+            "de": "USA",
+            "es": "Estados Unidos"
+          }
+        }
       ]
+    },
+    {
+      "key": "role",
+      "type": "select",
+      "label": {
+        "en": "Account role",
+        "fr": "Rôle du compte",
+        "de": "Kontorolle",
+        "es": "Rol de la cuenta"
+      },
+      "required": false,
+      "default": "patient",
+      "options": [
+        {
+          "value": "patient",
+          "label": {
+            "en": "Patient",
+            "fr": "Patient",
+            "de": "Patient",
+            "es": "Paciente"
+          }
+        },
+        {
+          "value": "carepartner",
+          "label": {
+            "en": "Care partner",
+            "fr": "Aidant",
+            "de": "Betreuer",
+            "es": "Cuidador"
+          }
+        }
+      ]
+    },
+    {
+      "key": "patient_id",
+      "type": "string",
+      "label": {
+        "en": "Patient username",
+        "fr": "Identifiant du patient",
+        "de": "Patientenbenutzername",
+        "es": "Usuario del paciente"
+      },
+      "description": {
+        "en": "Care partner only: the patient to follow.",
+        "fr": "Aidant uniquement : le patient à suivre.",
+        "de": "Nur Betreuer: der zu verfolgende Patient.",
+        "es": "Solo cuidador: el paciente a seguir."
+      },
+      "required": false
+    },
+    {
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Jeton de renouvellement",
+        "de": "Aktualisierungs-Token",
+        "es": "Token de renovación"
+      },
+      "description": {
+        "en": "From the CareLink login data. Used to renew the access token.",
+        "fr": "Issu des données de connexion CareLink. Sert à renouveler le jeton d'accès.",
+        "de": "Aus den CareLink-Anmeldedaten. Erneuert das Zugriffstoken.",
+        "es": "De los datos de inicio de sesión de CareLink. Renueva el token de acceso."
+      },
+      "required": true
+    },
+    {
+      "key": "access_token",
+      "type": "secret",
+      "label": {
+        "en": "Access token",
+        "fr": "Jeton d'accès",
+        "de": "Zugriffstoken",
+        "es": "Token de acceso"
+      },
+      "description": {
+        "en": "Optional: renewed automatically from the refresh token.",
+        "fr": "Facultatif : renouvelé automatiquement avec le jeton de renouvellement.",
+        "de": "Optional: wird automatisch über das Aktualisierungs-Token erneuert.",
+        "es": "Opcional: se renueva automáticamente con el token de renovación."
+      },
+      "required": false
+    },
+    {
+      "key": "client_id",
+      "type": "string",
+      "label": {
+        "en": "Client ID",
+        "fr": "Identifiant client",
+        "de": "Client-ID",
+        "es": "ID de cliente"
+      },
+      "description": {
+        "en": "OAuth client id from the CareLink login data.",
+        "fr": "Identifiant client OAuth des données de connexion CareLink.",
+        "de": "OAuth-Client-ID aus den CareLink-Anmeldedaten.",
+        "es": "ID de cliente OAuth de los datos de CareLink."
+      },
+      "required": true
+    },
+    {
+      "key": "client_secret",
+      "type": "secret",
+      "label": {
+        "en": "Client secret",
+        "fr": "Secret client",
+        "de": "Client-Secret",
+        "es": "Secreto de cliente"
+      },
+      "description": {
+        "en": "OAuth client secret from the CareLink login data.",
+        "fr": "Secret client OAuth des données de connexion CareLink.",
+        "de": "OAuth-Client-Secret aus den CareLink-Anmeldedaten.",
+        "es": "Secreto de cliente OAuth de los datos de CareLink."
+      },
+      "required": true
+    },
+    {
+      "key": "mag_identifier",
+      "type": "secret",
+      "label": {
+        "en": "MAG identifier",
+        "fr": "Identifiant MAG",
+        "de": "MAG-Kennung",
+        "es": "Identificador MAG"
+      },
+      "description": {
+        "en": "The mag-identifier value from the CareLink login data.",
+        "fr": "La valeur mag-identifier des données de connexion CareLink.",
+        "de": "Der mag-identifier-Wert aus den CareLink-Anmeldedaten.",
+        "es": "El valor mag-identifier de los datos de CareLink."
+      },
+      "required": true
+    },
+    {
+      "key": "glucose_unit",
+      "type": "select",
+      "label": {
+        "en": "Glucose unit",
+        "fr": "Unité de glycémie",
+        "de": "Glukoseeinheit",
+        "es": "Unidad de glucosa"
+      },
+      "required": false,
+      "default": "mgdl",
+      "options": [
+        {
+          "value": "mgdl",
+          "label": {
+            "en": "mg/dL",
+            "fr": "mg/dL",
+            "de": "mg/dL",
+            "es": "mg/dL"
+          }
+        },
+        {
+          "value": "mmol",
+          "label": {
+            "en": "mmol/L",
+            "fr": "mmol/L",
+            "de": "mmol/L",
+            "es": "mmol/L"
+          }
+        }
+      ]
+    },
+    {
+      "key": "low_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low glucose threshold (mg/dL)",
+        "fr": "Seuil de glycémie basse (mg/dL)",
+        "de": "Untergrenze Glukose (mg/dL)",
+        "es": "Umbral de glucosa baja (mg/dL)"
+      },
+      "description": {
+        "en": "Below it, the glucose_out_of_range trigger fires (always in mg/dL).",
+        "fr": "En dessous, le déclencheur glucose_out_of_range part (toujours en mg/dL).",
+        "de": "Darunter wird der Auslöser glucose_out_of_range ausgelöst (immer in mg/dL).",
+        "es": "Por debajo se dispara el activador glucose_out_of_range (siempre en mg/dL)."
+      },
+      "required": false,
+      "default": 70,
+      "min": 40,
+      "max": 120
+    },
+    {
+      "key": "high_threshold",
+      "type": "number",
+      "label": {
+        "en": "High glucose threshold (mg/dL)",
+        "fr": "Seuil de glycémie haute (mg/dL)",
+        "de": "Obergrenze Glukose (mg/dL)",
+        "es": "Umbral de glucosa alta (mg/dL)"
+      },
+      "description": {
+        "en": "Above it, the glucose_out_of_range trigger fires (always in mg/dL).",
+        "fr": "Au-dessus, le déclencheur glucose_out_of_range part (toujours en mg/dL).",
+        "de": "Darüber wird der Auslöser glucose_out_of_range ausgelöst (immer in mg/dL).",
+        "es": "Por encima se dispara el activador glucose_out_of_range (siempre en mg/dL)."
+      },
+      "required": false,
+      "default": 180,
+      "min": 120,
+      "max": 400
+    },
+    {
+      "key": "reservoir_low",
+      "type": "number",
+      "label": {
+        "en": "Low reservoir (units)",
+        "fr": "Réservoir bas (unités)",
+        "de": "Reservoir niedrig (Einheiten)",
+        "es": "Depósito bajo (unidades)"
+      },
+      "description": {
+        "en": "At or below it, the supplies_low trigger fires.",
+        "fr": "À ce niveau ou en dessous, le déclencheur supplies_low part.",
+        "de": "Bei oder unter diesem Wert wird der Auslöser supplies_low ausgelöst.",
+        "es": "En este nivel o por debajo se dispara el activador supplies_low."
+      },
+      "required": false,
+      "default": 20,
+      "min": 0,
+      "max": 300
+    },
+    {
+      "key": "battery_low",
+      "type": "number",
+      "label": {
+        "en": "Low battery (%)",
+        "fr": "Batterie faible (%)",
+        "de": "Akku niedrig (%)",
+        "es": "Batería baja (%)"
+      },
+      "description": {
+        "en": "At or below it, the supplies_low trigger fires for the pump or sensor battery.",
+        "fr": "À ce niveau ou en dessous, supplies_low part pour la batterie de la pompe ou du capteur.",
+        "de": "Bei oder unter diesem Wert löst supplies_low für Pumpen- oder Sensorakku aus.",
+        "es": "En este nivel o por debajo supplies_low se dispara para la batería de la bomba o del sensor."
+      },
+      "required": false,
+      "default": 20,
+      "min": 5,
+      "max": 50
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often CareLink is read, in seconds (one minute minimum; the pump uploads about every five).",
+        "fr": "Fréquence de lecture de CareLink, en secondes (une minute minimum ; la pompe envoie environ toutes les cinq).",
+        "de": "Wie oft CareLink gelesen wird, in Sekunden (mindestens eine Minute; die Pumpe sendet etwa alle fünf).",
+        "es": "Frecuencia de lectura de CareLink, en segundos (mínimo un minuto; la bomba envía cada cinco aprox.)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +375,264 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the CareLink connection",
+        "fr": "Tester la connexion CareLink",
+        "de": "CareLink-Verbindung testen",
+        "es": "Probar la conexión CareLink"
+      },
+      "timeout_seconds": 40
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "glucose_out_of_range",
+      "label": {
+        "en": "Glucose out of range",
+        "fr": "Glycémie hors cible",
+        "de": "Glukose außerhalb des Zielbereichs",
+        "es": "Glucosa fuera de rango"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The glucose just went below the low or above the high threshold.",
+        "fr": "La glycémie vient de passer sous le seuil bas ou au-dessus du seuil haut.",
+        "de": "Die Glukose ist gerade unter die untere oder über die obere Grenze gefallen.",
+        "es": "La glucosa acaba de bajar del umbral bajo o subir del alto."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
+          "key": "level",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Level",
+            "fr": "Niveau",
+            "de": "Stufe",
+            "es": "Nivel"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "low",
+              "label": {
+                "en": "Low",
+                "fr": "Bas",
+                "de": "Niedrig",
+                "es": "Baja"
+              }
+            },
+            {
+              "value": "high",
+              "label": {
+                "en": "High",
+                "fr": "Haut",
+                "de": "Hoch",
+                "es": "Alta"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "level",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Level",
+            "fr": "Niveau",
+            "de": "Stufe",
+            "es": "Nivel"
+          }
+        },
+        {
+          "key": "glucose",
+          "type": "number",
+          "label": {
+            "en": "Glucose",
+            "fr": "Glycémie",
+            "de": "Glukose",
+            "es": "Glucosa"
+          }
+        },
+        {
+          "key": "trend",
+          "type": "string",
+          "label": {
+            "en": "Trend",
+            "fr": "Tendance",
+            "de": "Trend",
+            "es": "Tendencia"
+          }
+        }
+      ]
+    },
+    {
+      "key": "supplies_low",
+      "label": {
+        "en": "Supplies running low",
+        "fr": "Consommables bientôt épuisés",
+        "de": "Verbrauchsmaterial wird knapp",
+        "es": "Suministros por agotarse"
+      },
+      "description": {
+        "en": "The reservoir, the pump battery or the sensor battery just ran low.",
+        "fr": "Le réservoir, la batterie de la pompe ou celle du capteur vient de passer sous le seuil.",
+        "de": "Reservoir, Pumpenakku oder Sensorakku ist gerade knapp geworden.",
+        "es": "El depósito, la batería de la bomba o la del sensor acaba de agotarse."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "supply",
+          "type": "multi_select",
+          "label": {
+            "en": "Supply",
+            "fr": "Consommable",
+            "de": "Material",
+            "es": "Suministro"
+          },
+          "options": [
+            {
+              "value": "reservoir",
+              "label": {
+                "en": "Reservoir",
+                "fr": "Réservoir",
+                "de": "Reservoir",
+                "es": "Depósito"
+              }
+            },
+            {
+              "value": "pump_battery",
+              "label": {
+                "en": "Pump battery",
+                "fr": "Batterie pompe",
+                "de": "Pumpenakku",
+                "es": "Batería bomba"
+              }
+            },
+            {
+              "value": "sensor_battery",
+              "label": {
+                "en": "Sensor battery",
+                "fr": "Batterie capteur",
+                "de": "Sensorakku",
+                "es": "Batería sensor"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "supply",
+          "type": "string",
+          "label": {
+            "en": "Supply",
+            "fr": "Consommable",
+            "de": "Material",
+            "es": "Suministro"
+          }
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": {
+            "en": "Remaining value",
+            "fr": "Valeur restante",
+            "de": "Restwert",
+            "es": "Valor restante"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh CareLink data",
+        "fr": "Actualiser les données CareLink",
+        "de": "CareLink-Daten aktualisieren",
+        "es": "Actualizar datos de CareLink"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read CareLink now and return the latest glucose.",
+        "fr": "Lit CareLink maintenant et renvoie la dernière glycémie.",
+        "de": "Liest CareLink jetzt und liefert die letzte Glukose.",
+        "es": "Lee CareLink ahora y devuelve la última glucosa."
+      },
+      "timeout_seconds": 40,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "glucose",
+          "type": "number",
+          "label": {
+            "en": "Glucose",
+            "fr": "Glycémie",
+            "de": "Glukose",
+            "es": "Glucosa"
+          }
+        },
+        {
+          "key": "trend",
+          "type": "string",
+          "label": {
+            "en": "Trend",
+            "fr": "Tendance",
+            "de": "Trend",
+            "es": "Tendencia"
+          }
+        },
+        {
+          "key": "reservoir",
+          "type": "number",
+          "label": {
+            "en": "Reservoir (U)",
+            "fr": "Réservoir (U)",
+            "de": "Reservoir (E)",
+            "es": "Depósito (U)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "carelink_status",
+      "label": {
+        "en": "Diabetes status",
+        "fr": "État diabète",
+        "de": "Diabetes-Status",
+        "es": "Estado diabetes"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Glucose, trend, insulin, reservoir and batteries at a glance.",
+        "fr": "Glycémie, tendance, insuline, réservoir et batteries en un coup d'œil.",
+        "de": "Glukose, Trend, Insulin, Reservoir und Akkus auf einen Blick.",
+        "es": "Glucosa, tendencia, insulina, depósito y baterías de un vistazo."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 40
     }
   ]
 }

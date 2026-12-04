@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Medtronic CareLink integration, created from the Gladys JavaScript template.
+- Read-only pump and sensor device (glucose, trend, active insulin, reservoir, batteries, sensor life, pump in range), read from the CareLink cloud with token renewal kept under `/data`.
+- Scene triggers `glucose_out_of_range` and `supplies_low`, scene action `refresh_data`, dashboard widget `carelink_status`, and a connection test button.
+- English, French, German and Spanish texts in the manifest and the documentation.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version, 0.16.1.
+- The transport is cloud only.
+
+### Removed
+
+- The template demonstration devices, the Open-Meteo weather example, and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-medtronic-carelink/commits/main

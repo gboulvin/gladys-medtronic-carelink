@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b4f8a"/>
+  <rect y="400" width="800" height="134" fill="#083d6b"/>
+  <!-- glucose curve -->
+  <polyline points="60,330 160,300 250,320 340,250 430,270 520,200 610,230 740,170" fill="none" stroke="#7fd0ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="740" cy="170" r="14" fill="#ffffff"/>
+  <!-- drop -->
+  <path d="M400 40 C400 40 350 100 350 135 a50 50 0 0 0 100 0 C450 100 400 40 400 40 Z" fill="#e4002b"/>
+  <!-- pump -->
+  <rect x="60" y="60" width="130" height="90" rx="16" fill="#ffffff"/>
+  <rect x="76" y="76" width="98" height="40" rx="6" fill="#0b4f8a"/>
+  <circle cx="125" cy="133" r="7" fill="#e4002b"/>
+  <text x="400" y="475" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#ffffff" text-anchor="middle">Medtronic CareLink</text>
+  <text x="400" y="515" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#bfe4ff" text-anchor="middle">Gladys Assistant</text>
+</svg>
