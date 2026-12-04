@@ -1,30 +1,31 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the `config_schema` of
+// `gladys-assistant-integration.json`. This module provides the defaults and
+// normalizes the received object so the rest of the code never meets
+// `undefined` nor a number sent as a string.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+// MUST stay consistent with the `default` values of the manifest (checked by
+// test/manifest.test.js).
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
+  region: 'eu', // 'eu' | 'us'
+  role: 'patient', // 'patient' | 'carepartner'
+  glucose_unit: 'mgdl', // 'mgdl' | 'mmol'
+  // Glucose thresholds are always in mg/dL, whatever the display unit.
+  low_threshold: 70,
+  high_threshold: 180,
+  reservoir_low: 20, // units left
+  battery_low: 20, // percent left
+  // Seconds between two reads. Gladys polls at most once a minute: slower
+  // intervals are applied by skipping polls (see createPoller).
   poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+};
+
+const text = (value) => (typeof value === 'string' ? value.trim() : '');
+const oneOf = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
+const number = (value, fallback) => {
+  const parsed = Number(value ?? fallback);
+  return Number.isFinite(parsed) ? parsed : fallback;
 };
 
 /**
@@ -33,13 +34,20 @@ export const DEFAULT_CONFIG = {
  */
 export function normalizeConfig(raw = {}) {
   return {
-    ...DEFAULT_CONFIG,
-    ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    username: text(raw.username),
+    region: oneOf(raw.region, ['eu', 'us'], DEFAULT_CONFIG.region),
+    role: oneOf(raw.role, ['patient', 'carepartner'], DEFAULT_CONFIG.role),
+    patient_id: text(raw.patient_id),
+    access_token: text(raw.access_token),
+    refresh_token: text(raw.refresh_token),
+    client_id: text(raw.client_id),
+    client_secret: text(raw.client_secret),
+    mag_identifier: text(raw.mag_identifier),
+    glucose_unit: oneOf(raw.glucose_unit, ['mgdl', 'mmol'], DEFAULT_CONFIG.glucose_unit),
+    low_threshold: number(raw.low_threshold, DEFAULT_CONFIG.low_threshold),
+    high_threshold: number(raw.high_threshold, DEFAULT_CONFIG.high_threshold),
+    reservoir_low: number(raw.reservoir_low, DEFAULT_CONFIG.reservoir_low),
+    battery_low: number(raw.battery_low, DEFAULT_CONFIG.battery_low),
+    poll_frequency: number(raw.poll_frequency, DEFAULT_CONFIG.poll_frequency),
   };
 }

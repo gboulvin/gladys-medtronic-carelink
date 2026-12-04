@@ -1,12 +1,12 @@
 # Medtronic CareLink
 
-Pompes à insuline et capteurs Medtronic
+Insulin pump and sensor data from Medtronic CareLink (cloud, read-only): glucose, trend, insulin, reservoir and batteries, with scene triggers, a scene action and a dashboard widget.
 
 _Intégration Medtronic CareLink pour Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-medtronic-carelink/issues).
+> Status: first version, in development. CareLink has no public API: the integration follows the unofficial one and has not been run against a real account yet. Follow the progress in the [issues](https://github.com/gboulvin/gladys-medtronic-carelink/issues).
 
 ## Install
 
